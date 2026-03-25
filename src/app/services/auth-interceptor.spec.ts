@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { Army } from './army';
+import { AuthInterceptor } from './auth-interceptor';
 
-describe('Army', () => {
-  let service: Army;
+describe('AuthInterceptor', () => {
+  let service: AuthInterceptor;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(Army);
+    service = TestBed.inject(AuthInterceptor);
   });
 
   it('should be created', () => {

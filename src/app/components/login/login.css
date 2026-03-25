@@ -1,0 +1,137 @@
+.login-container {
+  height: 100vh;
+  background: linear-gradient(180deg, #0b1622, #07111b);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+}
+.tab {
+  cursor: pointer;
+}
+
+.register-text span {
+  cursor: pointer;
+}
+
+.icons {
+  display: flex;
+  justify-content: center;
+  gap: 20px; 
+  margin-bottom: 18px; 
+}
+
+.icons img {
+  width: 60px;
+  height: 60px;
+  filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.6));
+  transition: transform 0.2s;
+}
+
+.icons img:hover {
+  transform: scale(1.1);
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.login-header h1 {
+  color: white;
+  font-size: 32px;
+  margin: 10px 0 5px;
+}
+
+.login-header p {
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+.tabs {
+  display: flex;
+  background: #111c2d;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+
+.tabs button {
+  padding: 10px 30px;
+  border: none;
+  background: transparent;
+  color: #9ca3af;
+  cursor: pointer;
+}
+
+.tabs button:hover {
+  transform: scale(1.1);
+   filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.6));
+}
+
+.tabs .active {
+  background: #f59e0b;
+  color: black;
+  font-weight: bold;
+}
+
+.login-card {
+  background: #111c2d;
+  padding: 30px;
+  border-radius: 16px;
+  width: 430px;
+}
+
+.login-card h2 {
+  color: white;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: #9ca3af;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.input-group {
+  margin-bottom: 15px;
+}
+
+.input-group label {
+  color: #9ca3af;
+  font-size: 12px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px;
+  background: #0b1622;
+  border: 1px solid #1f2937;
+  border-radius: 6px;
+  color: white;
+}
+
+.login-btn {
+  width: 100%;
+  height: 45px;
+  background: #f59e0b;
+  border: none;
+  border-radius: 8px;
+  margin-top: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.register-text {
+  text-align: center;
+  margin-top: 15px;
+  color: #9ca3af;
+  font-size: 12px;
+}
+
+.register-text span {
+  color: #f59e0b;
+  cursor: pointer;
+}

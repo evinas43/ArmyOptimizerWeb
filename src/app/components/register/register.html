@@ -1,0 +1,58 @@
+<div class="login-container">
+
+    <!-- HEADER -->
+    <div class="login-header">
+        <div class="icons">
+            <img src="/assets/ClashOfClansLogo.svg" />
+            <img src="/assets/ClanWarLogo.svg" />
+            <img src="/assets/barbarian3.svg" />
+        </div>
+
+        <h1>Army Optimizer</h1>
+        <p>Plan your perfect attack strategy</p>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs">
+        <button class="tab" routerLink="/login">Log In</button>
+        <button class="tab active">Register</button>
+    </div>
+
+    <!-- CARD -->
+    <div class="login-card">
+
+        <h2>Join the Clan!</h2>
+        <p class="subtitle">Create your account to get started</p>
+
+        <!-- USERNAME -->
+        <div class="input-group">
+            <label>Username</label>
+            <input type="text" [(ngModel)]="username" />
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" [(ngModel)]="password" />
+        </div>
+
+        <!-- CONFIRM PASSWORD -->
+        <div class="input-group">
+            <label>Confirm Password</label>
+            <input type="password" [(ngModel)]="confirmPassword" />
+        </div>
+
+        <!-- BUTTON -->
+        <button class="login-btn" (click)="register()">
+            Create Account
+        </button>
+
+        <!-- FOOTER -->
+        <p class="register-text">
+            Have an account?
+            <span routerLink="/login">Log In</span>
+        </p>
+
+    </div>
+
+</div>
