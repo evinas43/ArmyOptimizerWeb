@@ -1,0 +1,8 @@
+<div class="welcome-container">
+  <div class="welcome-text">
+    <span class="welcome-span" *ngIf="username$ | async as user">
+      Welcome back, {{ user.username }}
+    </span>
+    <i class="pi pi-send welcome-icon"></i>
+  </div>
+</div>

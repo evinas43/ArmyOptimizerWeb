@@ -1,0 +1,76 @@
+.welcome-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.welcome-text {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.welcome-span {
+    filter: drop-shadow(0 0 6px rgba(255, 165, 0, 0.7));
+    animation: wave2 1.5s ease-in-out 1.5;
+}
+
+
+.welcome-icon {
+    font-size: 20px;
+    display: inline-block;
+    transform: translateY(2px);
+    filter: drop-shadow(0 0 6px rgba(255, 165, 0, 0.7));
+    color: orange;
+    animation: wave 1.5s ease-in-out 1.5;
+}
+
+@keyframes wave {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(15deg);
+    }
+
+    50% {
+        transform: rotate(0deg);
+    }
+
+    75% {
+        transform: rotate(15deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+@keyframes wave2 {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(5deg);
+    }
+
+    50% {
+        transform: rotate(0deg);
+    }
+
+    75% {
+        transform: rotate(5deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+}

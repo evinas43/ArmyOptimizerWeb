@@ -7,6 +7,7 @@
   justify-content: center;
   font-family: Arial, sans-serif;
 }
+
 .tab {
   cursor: pointer;
 }
@@ -18,8 +19,8 @@
 .icons {
   display: flex;
   justify-content: center;
-  gap: 20px; 
-  margin-bottom: 18px; 
+  gap: 20px;
+  margin-bottom: 18px;
 }
 
 .icons img {
@@ -68,7 +69,7 @@
 
 .tabs button:hover {
   transform: scale(1.1);
-   filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.6));
+  filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.6));
 }
 
 .tabs .active {
@@ -87,12 +88,14 @@
 .login-card h2 {
   color: white;
   margin-bottom: 5px;
+  text-align: center;
 }
 
 .subtitle {
   color: #9ca3af;
   font-size: 12px;
   margin-bottom: 20px;
+  text-align: center;
 }
 
 .input-group {

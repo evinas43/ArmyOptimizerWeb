@@ -21,7 +21,6 @@ export class Logincomp {
   ) {}
 
   login() {
-
     const data = {
       username: this.username,
       password: this.password
@@ -29,17 +28,14 @@ export class Logincomp {
 
     this.authService.login(data).subscribe({
 
-      next: (res:any) => {
-        localStorage.setItem('token', res.token);
-      
+      next: () => {
         setTimeout(() => {
-          this.router.navigate(['/home']); 
+          this.router.navigate(['/home']);
         }, 1000);
       },
 
       error: (err: any) => {
         console.error(err);
-
         this.messageService.add({
           severity: 'error',
           summary: 'Error',

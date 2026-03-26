@@ -1,0 +1,21 @@
+<div class="army-list">
+    <div class="header">
+      <span>RECENT ARMIES</span>
+      <span class="view-all">View All Armies</span>
+    </div>
+
+    <!-- ejemplo estático -->
+    <div class="army-card" *ngFor="let army of armies">
+
+      <div class="title">
+        🏰 {{ army.name }} <span>TH{{ army.townHall }}</span>
+      </div>
+
+      <div class="desc">{{ army.description }}</div>
+
+      <div class="date">
+        {{ army.createdAt | date:'MMM d, y' }}
+      </div>
+
+    </div>
+</div>
