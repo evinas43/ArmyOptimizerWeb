@@ -1,5 +1,6 @@
 .login-container {
   height: 100vh;
+  width: 100vw;
   background: linear-gradient(180deg, #0b1622, #07111b);
   display: flex;
   flex-direction: column;
