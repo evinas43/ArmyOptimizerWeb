@@ -1,0 +1,36 @@
+<section class="py-24 max-w-7xl mx-auto px-6">
+  <div class="max-w-3xl mx-auto text-center">
+
+    <!-- ICON -->
+    <div class="flex justify-center mb-6">
+      <div class="bg-orange-500/10 p-4 rounded-xl">
+        <img src="/assets/ArmyOptimizerLogo.svg" class="w-15 h-12" />
+      </div>
+    </div>
+    
+    <!-- TITLE -->
+    <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-6">
+      Ready to Dominate <br />
+      the Battlefield?
+    </h1>
+
+    <!-- DESCRIPTION -->
+    <p class="text-gray-400 text-lg mb-8">
+      Join thousands of players who are already crushing their opponents
+      with optimized army compositions. Start your journey to victory today.
+    </p>
+
+    <!-- BUTTON -->
+    <button
+      class="bg-orange-500 hover:bg-orange-600 text-black font-semibold px-6 py-3 rounded-lg transition flex items-center gap-2 mx-auto" *ngFor="let link of navLinks" (click)="scrollTo(link.href)">
+      Start Optimizing Your Army
+      <i class="pi pi-arrow-right"></i>
+    </button>
+
+    <!-- FOOTER TEXT -->
+    <p class="text-gray-500 text-sm mt-4">
+      No credit card required. Start with 3 free tokens.
+    </p>
+
+  </div>
+</section>

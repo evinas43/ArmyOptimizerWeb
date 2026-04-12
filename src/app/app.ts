@@ -14,6 +14,8 @@ export class App {
   constructor(public router: Router) {}
 
   showHeader(): boolean {
-    return !['/login', '/register'].includes(this.router.url);
+    return !['/login', '/register', '/landingPage'].includes(this.router.url);
   }
+
+  
 }

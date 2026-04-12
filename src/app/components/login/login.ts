@@ -30,7 +30,7 @@ export class Logincomp {
 
       next: () => {
         setTimeout(() => {
-          this.router.navigate(['/home']);
+          this.router.navigate(['/landingPage']);
         }, 1000);
       },
 

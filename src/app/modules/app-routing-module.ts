@@ -5,6 +5,7 @@ import { Register } from '../pages/register/register';
 import { Home } from '../pages/home/home';
 import { AuthService } from '../services/auth.service';
 import { authGuard } from '../authGuard/auth-guard';
+import { LandingPage } from '../pages/landing-page/landing-page';
 
 const redirectIfLogged = () => {
   const auth = inject(AuthService);
@@ -16,11 +17,12 @@ const redirectIfLogged = () => {
 };
 
 const routes: Routes = [
+  { path: 'landingPage', component: LandingPage},
   { path: 'login', component: Login, canActivate: [redirectIfLogged] },
   { path: 'register', component: Register, canActivate: [redirectIfLogged] },
   { path: 'home', component: Home, canActivate: [authGuard] },
-  { path: '', redirectTo: 'login', pathMatch: 'full' },
-  { path: '**', redirectTo: 'login' }
+  { path: '', redirectTo: 'landingPage', pathMatch: 'full' },
+  { path: '**', redirectTo: 'landingPage' }
 ];
 
 @NgModule({

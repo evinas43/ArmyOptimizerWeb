@@ -28,7 +28,15 @@ import { ArmyList } from './components/army-list/army-list';
 import { Home } from './pages/home/home';
 import { HomeHeader } from './components/home-header/home-header';
 import { WelcomeMessage } from './components/welcome-message/welcome-message';
-
+import { NavbarComponent } from './components/landingpage/navbar/navbar';
+import { LandingPage } from './pages/landing-page/landing-page';
+import { OptimizerPreview } from "./components/landingpage/optimizer-preview/optimizer-preview";
+import { Features } from './components/landingpage/features/features';
+import { HowItWorks } from './components/landingpage/how-it-works/how-it-works';
+import { AnalyticsPreview } from './components/landingpage/analytics-preview/analytics-preview';
+import { Pricing } from './components/landingpage/pricing/pricing';
+import { ReadyToDominate } from './components/landingpage/ready-to-dominate/ready-to-dominate';
+import { LandingFooter } from './components/landingpage/footer/footer';
 @NgModule({
   declarations: [
     App,
@@ -40,9 +48,16 @@ import { WelcomeMessage } from './components/welcome-message/welcome-message';
     CreateArmyOptimizationCard,
     ArmyList,
     HomeHeader,
-    WelcomeMessage
-
-
+    WelcomeMessage,
+    LandingPage,
+    NavbarComponent,
+    OptimizerPreview,
+    Features,
+    HowItWorks,
+    AnalyticsPreview,
+    Pricing,
+    ReadyToDominate,
+    LandingFooter
   ],
   imports: [
     BrowserModule,
@@ -51,8 +66,7 @@ import { WelcomeMessage } from './components/welcome-message/welcome-message';
     HttpClientModule,
     ToastModule,
     BrowserAnimationsModule,
-
-  ],
+],
   providers: [
     MessageService,
     provideAnimations(),
