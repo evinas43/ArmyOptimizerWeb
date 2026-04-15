@@ -37,6 +37,12 @@ import { AnalyticsPreview } from './components/landingpage/analytics-preview/ana
 import { Pricing } from './components/landingpage/pricing/pricing';
 import { ReadyToDominate } from './components/landingpage/ready-to-dominate/ready-to-dominate';
 import { LandingFooter } from './components/landingpage/footer/footer';
+import { SuccesPayment } from './pages/succes-payment/succes-payment';
+import { SuccesPaymentComponent } from './components/succes-payment-component/succes-payment-component';
+import { CancelPayment } from './pages/cancel-payment/cancel-payment';
+import { CancelPaymentComponent } from './components/cancel-payment-component/cancel-payment-component';
+
+
 @NgModule({
   declarations: [
     App,
@@ -57,7 +63,11 @@ import { LandingFooter } from './components/landingpage/footer/footer';
     AnalyticsPreview,
     Pricing,
     ReadyToDominate,
-    LandingFooter
+    LandingFooter,
+    SuccesPayment,
+    SuccesPaymentComponent,
+    CancelPayment,
+    CancelPaymentComponent
   ],
   imports: [
     BrowserModule,

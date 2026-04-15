@@ -6,6 +6,8 @@ import { Home } from '../pages/home/home';
 import { AuthService } from '../services/auth.service';
 import { authGuard } from '../authGuard/auth-guard';
 import { LandingPage } from '../pages/landing-page/landing-page';
+import { SuccesPayment } from '../pages/succes-payment/succes-payment';
+import { CancelPayment } from '../pages/cancel-payment/cancel-payment';
 
 const redirectIfLogged = () => {
   const auth = inject(AuthService);
@@ -17,16 +19,28 @@ const redirectIfLogged = () => {
 };
 
 const routes: Routes = [
-  { path: 'landingPage', component: LandingPage},
+  { path: 'landingPage', component: LandingPage },
   { path: 'login', component: Login, canActivate: [redirectIfLogged] },
   { path: 'register', component: Register, canActivate: [redirectIfLogged] },
   { path: 'home', component: Home, canActivate: [authGuard] },
+  { path: 'success-payment', component: SuccesPayment },
+  { path: 'cancel-payment', component: CancelPayment },
   { path: '', redirectTo: 'landingPage', pathMatch: 'full' },
   { path: '**', redirectTo: 'landingPage' }
 ];
 
-@NgModule({
-    imports: [RouterModule.forRoot(routes)],
-    exports: [RouterModule]
+RouterModule.forRoot(routes, {
+  anchorScrolling: 'enabled',
+  scrollPositionRestoration: 'enabled'
 })
-export class AppRoutingModule { }
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+
+
+
+export class AppRoutingModule {
+  
+ }

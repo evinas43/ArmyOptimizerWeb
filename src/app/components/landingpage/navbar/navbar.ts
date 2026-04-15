@@ -10,6 +10,7 @@ export class NavbarComponent {
 
    isScrolled = false;
 
+
   navLinks = [
     { name: 'Features', href: '#features' },
     { name: 'How it Works', href: '#how' },
@@ -28,4 +29,6 @@ export class NavbarComponent {
       el.scrollIntoView({ behavior: 'smooth' });
     }
   }
+
+  scrollToTop=() => window.scrollTo({ top: 0, behavior: 'smooth' });
 }

@@ -1,6 +1,6 @@
 import { Component, HostListener } from '@angular/core';
 import { AuthService } from '../../../services/auth.service';
-import { payments } from '../../../services/payments';
+import { PaymentsService } from '../../../services/payments';
 
 @Component({
   selector: 'app-pricing',
@@ -11,7 +11,7 @@ import { payments } from '../../../services/payments';
 export class Pricing {
 
   constructor(
-    private paymentService: payments,
+    private paymentService: PaymentsService,
     private auth: AuthService
   ) { }
 

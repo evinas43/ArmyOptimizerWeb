@@ -1,0 +1,64 @@
+<div class="min-h-screen flex items-center justify-center relative overflow-hidden bg-[#020617] text-white">
+
+    <!-- 🔥 GLOW -->
+    <div class="absolute w-[500px] h-[500px] bg-orange-500/20 blur-[120px] rounded-full top-[-100px] left-[-100px]"></div>
+    <div class="absolute w-[400px] h-[400px] bg-orange-400/10 blur-[100px] rounded-full bottom-[-100px] right-[-100px]"></div>
+
+    <!-- 🔥 CARD -->
+    <div class="relative w-full max-w-md backdrop-blur-xl bg-gradient-to-b from-white/5 to-white/[0.02] border border-white/10 rounded-2xl p-8 shadow-2xl">
+
+        <!-- ❌ ICON -->
+        <div class="flex justify-center mb-6 relative">
+
+            <div class="absolute w-20 h-20 rounded-full border border-red-400/40 animate-ping"></div>
+
+            <div class="w-20 h-20 rounded-full bg-red-500/10 flex items-center justify-center border border-red-500/40 z-10">
+                <span class="text-red-400 text-3xl">✖</span>
+            </div>
+
+        </div>
+
+        <!-- TITLE -->
+        <h1 class="text-2xl font-bold text-center mb-2">
+            Payment Canceled
+        </h1>
+
+        <!-- DESCRIPTION -->
+        <p class="text-center text-gray-400 mb-6 text-sm leading-relaxed">
+            Your payment was not completed. No charges have been made to your account.
+            You can try again or choose a different plan.
+        </p>
+
+        <!-- INFO BOX -->
+        <div class="bg-[#020617]/70 backdrop-blur-md rounded-xl p-5 mb-6 border border-white/10">
+            
+            <p class="text-sm text-gray-300 font-semibold mb-3">
+                What happened?
+            </p>
+
+            <ul class="text-sm text-gray-400 space-y-2">
+                <li>• The payment process was canceled before completion</li>
+                <li>• Your card has not been charged</li>
+                <li>• Your account balance remains unchanged</li>
+            </ul>
+
+        </div>
+
+        <!-- TIP -->
+        <div class="border border-orange-500/20 bg-orange-500/5 rounded-xl p-4 mb-6 text-sm text-gray-400 text-center">
+            <span class="text-orange-400 font-semibold">Tip:</span>
+            If you experienced an issue during checkout, try using a different payment method or contact your bank.
+        </div>
+
+        <!-- BUTTONS -->
+        <button (click)="tryAgain()" class="w-full bg-orange-500 hover:bg-orange-600 transition rounded-xl py-3 font-semibold mb-3 flex items-center justify-center gap-2">
+            🔄 Try Again
+        </button>
+
+        <button (click)="goHome()" class="w-full border border-white/10 hover:bg-white/5 transition rounded-xl py-3 flex items-center justify-center gap-2">
+            🏠 Back to LandingPage
+        </button>
+
+    </div>
+
+</div>
