@@ -48,15 +48,16 @@
         <div class="border border-orange-500/20 bg-orange-500/5 rounded-xl p-4 mb-6 text-sm text-gray-400 text-center">
             <span class="text-orange-400 font-semibold">Tip:</span>
             If you experienced an issue during checkout, try using a different payment method or contact your bank.
-        </div>
+        </div>  
 
         <!-- BUTTONS -->
         <button (click)="tryAgain()" class="w-full bg-orange-500 hover:bg-orange-600 transition rounded-xl py-3 font-semibold mb-3 flex items-center justify-center gap-2">
-            🔄 Try Again
+            <i class="pi pi-sync"></i>
+             Try Again
         </button>
 
         <button (click)="goHome()" class="w-full border border-white/10 hover:bg-white/5 transition rounded-xl py-3 flex items-center justify-center gap-2">
-            🏠 Back to LandingPage
+            <i class="pi pi-home"></i> Back to LandingPage
         </button>
 
     </div>

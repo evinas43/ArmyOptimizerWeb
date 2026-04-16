@@ -17,6 +17,7 @@ import { AuthInterceptor } from './services/auth-interceptor';
 import { ToastModule } from 'primeng/toast';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MessageService } from 'primeng/api';
+import { GalleriaModule } from 'primeng/galleria';
 
 
 //primeng theme toasts
@@ -41,6 +42,7 @@ import { SuccesPayment } from './pages/succes-payment/succes-payment';
 import { SuccesPaymentComponent } from './components/succes-payment-component/succes-payment-component';
 import { CancelPayment } from './pages/cancel-payment/cancel-payment';
 import { CancelPaymentComponent } from './components/cancel-payment-component/cancel-payment-component';
+import { DesktopApp } from './components/landingpage/desktop-app/desktop-app';
 
 
 @NgModule({
@@ -67,7 +69,8 @@ import { CancelPaymentComponent } from './components/cancel-payment-component/ca
     SuccesPayment,
     SuccesPaymentComponent,
     CancelPayment,
-    CancelPaymentComponent
+    CancelPaymentComponent,
+    DesktopApp
   ],
   imports: [
     BrowserModule,
@@ -76,6 +79,7 @@ import { CancelPaymentComponent } from './components/cancel-payment-component/ca
     HttpClientModule,
     ToastModule,
     BrowserAnimationsModule,
+    GalleriaModule
 ],
   providers: [
     MessageService,
@@ -89,7 +93,8 @@ import { CancelPaymentComponent } from './components/cancel-payment-component/ca
       provide: HTTP_INTERCEPTORS,
       useClass: AuthInterceptor,
       multi: true
-    }
+    },
+    
 
   ],
   bootstrap: [App]

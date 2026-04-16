@@ -48,41 +48,7 @@
       </ng-template>
 
     </p>
-
-    <!-- ORDER SUMMARY -->
-    <div *ngIf="hasPaymentDetails" class="bg-[#020617]/70 backdrop-blur-md rounded-xl p-5 mb-6 border border-white/10">
-
-      <p class="text-sm text-gray-400 mb-4 uppercase tracking-wider">
-        Order Summary
-      </p>
-
-      <div class="flex justify-between items-center mb-3">
-        <span class="flex items-center gap-2">
-          <span class="text-orange-400">🪙</span>
-          {{ payment?.description }}
-        </span>
-        <span class="font-semibold">€{{ payment?.amount }}</span>
-      </div>
-
-      <div class="border-t border-white/10 my-3"></div>
-
-      <div class="flex justify-between text-sm text-gray-400">
-        <span>Transaction ID</span>
-        <span class="text-gray-300">{{ payment?.id }}</span>
-      </div>
-
-      <div class="flex justify-between text-sm text-gray-400 mt-2">
-        <span>Date</span>
-        <span class="text-gray-300">{{ payment?.date }}</span>
-      </div>
-      
-      <ng-template [ngIf]="!hasPaymentDetails">
-        <div class="text-center text-gray-400 mb-6">
-          Payment completed successfully.
-        </div>
-      </ng-template>
-
-    </div>
+    
 
     <!-- TOKENS -->
     <div class="bg-orange-500/10 border border-orange-500/20 rounded-xl p-4 flex justify-between items-center mb-6">
@@ -91,32 +57,25 @@
         <span class="text-orange-400 text-xl">✨</span>
 
         <!-- 🔥 USER LOGGED -->
-        <div *ngIf="isLogged; else guestTokens">
-          <p class="text-xs text-gray-400">New Balance</p>
-          <p class="font-bold">{{ tokens }} Tokens</p>
+        <div>
+          <p class="font-bold">New Balance Updated</p>
         </div>
-
-        <!-- 🔥 GUEST (WPF) -->
-        <ng-template #guestTokens>
-          <p class="text-xs text-gray-400">Tokens Added</p>
-          <p class="font-bold">+{{ addedTokens }} Tokens</p>
-        </ng-template>
 
       </div>
 
-      <span class="text-orange-400 font-semibold">
-        +{{ addedTokens }} added
-      </span>
+
 
     </div>
 
     <!-- BUTTONS -->
     <button class="w-full bg-orange-500 hover:bg-orange-600 transition rounded-xl py-3 font-semibold mb-3"
       (click)="goHome()">
+      <i class="pi pi-home"></i>
       Back to Home
     </button>
 
     <button class="w-full border border-white/10 hover:bg-white/5 transition rounded-xl py-3" (click)="goPlans()">
+      <i class="pi pi-shop "></i>
       View More Plans
     </button>
 

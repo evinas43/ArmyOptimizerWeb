@@ -1,0 +1,12 @@
+/* DOTS NORMALES */
+.p-galleria-indicator button {
+    background-color: #475569 !important;
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+}
+
+/* DOT ACTIVO 🔥 */
+.p-galleria-indicator-active button {
+    background-color: #f97316 !important;
+}

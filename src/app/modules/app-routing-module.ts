@@ -9,6 +9,7 @@ import { LandingPage } from '../pages/landing-page/landing-page';
 import { SuccesPayment } from '../pages/succes-payment/succes-payment';
 import { CancelPayment } from '../pages/cancel-payment/cancel-payment';
 
+
 const redirectIfLogged = () => {
   const auth = inject(AuthService);
   const router = inject(Router);
