@@ -8,6 +8,7 @@ import { authGuard } from '../authGuard/auth-guard';
 import { LandingPage } from '../pages/landing-page/landing-page';
 import { SuccesPayment } from '../pages/succes-payment/succes-payment';
 import { CancelPayment } from '../pages/cancel-payment/cancel-payment';
+import { Download } from '../pages/download/download';
 
 
 const redirectIfLogged = () => {
@@ -26,6 +27,7 @@ const routes: Routes = [
   { path: 'home', component: Home, canActivate: [authGuard] },
   { path: 'success-payment', component: SuccesPayment },
   { path: 'cancel-payment', component: CancelPayment },
+  { path: 'download', component: Download },
   { path: '', redirectTo: 'landingPage', pathMatch: 'full' },
   { path: '**', redirectTo: 'landingPage' }
 ];

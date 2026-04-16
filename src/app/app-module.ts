@@ -43,6 +43,8 @@ import { SuccesPaymentComponent } from './components/succes-payment-component/su
 import { CancelPayment } from './pages/cancel-payment/cancel-payment';
 import { CancelPaymentComponent } from './components/cancel-payment-component/cancel-payment-component';
 import { DesktopApp } from './components/landingpage/desktop-app/desktop-app';
+import { Download } from './pages/download/download';
+import { DownloadSelection } from './components/download-selection/download-selection';
 
 
 @NgModule({
@@ -70,7 +72,9 @@ import { DesktopApp } from './components/landingpage/desktop-app/desktop-app';
     SuccesPaymentComponent,
     CancelPayment,
     CancelPaymentComponent,
-    DesktopApp
+    DesktopApp,
+    Download,
+    DownloadSelection
   ],
   imports: [
     BrowserModule,

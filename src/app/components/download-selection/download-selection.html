@@ -1,0 +1,186 @@
+<div class="download">
+
+    <header class="w-full border-b border-white/10">
+
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+
+            <!-- LEFT: LOGO -->
+            <div class="flex items-center gap-3">
+
+                <div
+                    class="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center shadow-lg group-hover:scale-105 transition">
+                    <img src="/assets/ArmyOptimizerLogo_black.svg" />
+                </div>
+                <span class="text-white font-semibold text-lg">
+                    ArmyOptimizer
+                </span>
+
+            </div>
+
+            <!-- RIGHT: BACK BUTTON -->
+            <button (click)="goBack()"
+                class="flex items-center gap-2 px-4 py-2 rounded-lg border border-white/10 text-sm text-white hover:bg-white/5 transition">
+
+                <i class="pi pi-arrow-left"></i>
+                Go Back
+
+            </button>
+
+        </div>
+
+
+
+    </header>
+    <section class="text-center py-20  bg-[#020617]/80 backdrop-blur-lg sticky top-0 z-50">
+
+        <!-- LABEL -->
+        <div class="text-orange-500 text-sm tracking-widest mb-4 flex items-center justify-center gap-2">
+            <i class="pi pi-desktop"></i>
+            DESKTOP APPLICATION
+        </div>
+
+        <!-- TITLE -->
+        <h1 class="text-5xl md:text-6xl font-bold text-white mb-6">
+            Download ArmyOptimizer
+        </h1>
+
+        <!-- DESCRIPTION -->
+        <p class="text-slate-400 max-w-2xl mx-auto text-lg">
+            Get the full desktop experience with native performance, offline access,
+            and seamless integration with your game.
+        </p>
+
+    <!-- MAIN DOWNLOAD SECTION -->
+
+        <div class="pt-7  max-w-5xl mx-auto px-6">
+
+            <!-- PLATFORM SELECTOR -->
+            <div class="grid md:grid-cols-3 gap-4 mt-6 mb-10">
+
+                <!-- WINDOWS -->
+                <div (click)="selectPlatform('windows')" [ngClass]="selectedPlatform === 'windows'
+                    ? 'border-orange-500 bg-orange-500/10'
+                    : 'border-white/10 hover:border-orange-400/50'"
+                    class="p-6 rounded-xl border cursor-pointer transition flex items-center gap-4">
+
+                    <div class="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center">
+                        <i class="pi pi-desktop text-black"></i>
+                    </div>
+
+                    <div>
+                        <p class="text-white font-medium">Windows</p>
+                        <p class="text-slate-400 text-sm">Windows 10/11 (64-bit)</p>
+                    </div>
+
+                </div>
+
+                <!-- MAC -->
+                <div class="relative">
+
+                    <div
+                        class="p-6 rounded-xl border border-white/10 cursor-not-allowed opacity-60 flex items-center gap-4">
+
+                        <div class="w-10 h-10 bg-slate-800 rounded-lg flex items-center justify-center">
+                            <i class="pi pi-apple text-white"></i>
+                        </div>
+
+                        <div>
+                            <p class="text-white font-medium">macOS</p>
+                            <p class="text-slate-400 text-sm">macOS 11+</p>
+                        </div>
+
+                    </div>
+
+                    <!-- OVERLAY -->
+                    <div
+                        class="absolute inset-0 bg-black/60 backdrop-blur-[2px] rounded-xl flex items-center justify-center">
+                        <span class="text-xs text-orange-400 font-semibold tracking-wide uppercase">
+                            Coming Soon
+                        </span>
+                    </div>
+
+                </div>
+
+                <!-- LINUX -->
+                <div class="relative">
+
+                    <div
+                        class="p-6 rounded-xl border border-white/10 cursor-not-allowed opacity-60 flex items-center gap-4">
+
+                        <div class="w-10 h-10 bg-slate-800 rounded-lg flex items-center justify-center">
+                            <i class="pi pi-code text-white"></i>
+                        </div>
+
+                        <div>
+                            <p class="text-white font-medium">Linux</p>
+                            <p class="text-slate-400 text-sm">Ubuntu / Debian</p>
+                        </div>
+
+                    </div>
+
+                    <!-- OVERLAY -->
+                    <div
+                        class="absolute inset-0 bg-black/60 backdrop-blur-[2px] rounded-xl flex items-center justify-center">
+                        <span class="text-xs text-orange-400 font-semibold tracking-wide uppercase">
+                            Coming Soon
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- DOWNLOAD CARD -->
+            <div
+                class="bg-[#020617]/80 border border-white/10 rounded-2xl p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+
+                <!-- INFO -->
+                <div>
+                    <h2 class="text-2xl font-bold text-white mb-2">
+                        ArmyOptimizer for {{ selectedPlatformLabel }}
+                    </h2>
+
+                    <div class="text-slate-400 text-sm flex items-center gap-3">
+                        <span>Version 2.4.1</span>
+                        <span class="w-1 h-1 bg-slate-500 rounded-full"></span>
+                        <span>45 MB</span>
+                        <span class="w-1 h-1 bg-slate-500 rounded-full"></span>
+                        <span>{{ selectedPlatformRequirements }}</span>
+                    </div>
+                </div>
+
+                <!-- BUTTON -->
+                <button
+                    class="bg-orange-500 hover:bg-orange-600 text-black font-semibold px-6 py-3 rounded-lg flex items-center gap-2 shadow-lg shadow-orange-500/20 transition">
+
+                    <i class="pi pi-download"></i>
+                    Download Now
+
+                </button>
+
+            </div>
+
+            <!-- FEATURES -->
+            <div class="flex flex-wrap gap-6 mt-6 text-sm text-slate-400">
+
+                <div class="flex items-center gap-2">
+                    <i class="pi pi-check text-green-400"></i>
+                    Free to download
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <i class="pi pi-check text-green-400"></i>
+                    No ads or bloatware
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <i class="pi pi-check text-green-400"></i>
+                    Automatic updates
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+</div>
