@@ -10,6 +10,7 @@ import { SuccesPayment } from '../pages/succes-payment/succes-payment';
 import { CancelPayment } from '../pages/cancel-payment/cancel-payment';
 import { Download } from '../pages/download/download';
 import { ArmyDetail } from '../pages/army-detail/army-detail';
+import { ViewAllArmies } from '../pages/view-all-armies/view-all-armies';
 
 
 const redirectIfLogged = () => {
@@ -29,7 +30,8 @@ const routes: Routes = [
   { path: 'success-payment', component: SuccesPayment },
   { path: 'cancel-payment', component: CancelPayment },
   { path: 'download', component: Download },
-  {path: 'army-details/:id',component:ArmyDetail,canActivate: [authGuard]},
+  { path: 'army-details/:id', component: ArmyDetail, canActivate: [authGuard] },
+  { path: 'view-all-armies', component: ViewAllArmies, canActivate: [authGuard] },
   { path: '', redirectTo: 'landingPage', pathMatch: 'full' },
   { path: '**', redirectTo: 'landingPage' }
 ];
@@ -47,5 +49,5 @@ RouterModule.forRoot(routes, {
 
 
 export class AppRoutingModule {
-  
- }
+
+}

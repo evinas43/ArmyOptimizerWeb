@@ -38,5 +38,9 @@ export class ArmyList implements OnInit {
   async openArmy(id: string) {
     this.router.navigate(['/army-details', id]);
   }
+
+  async GoToList (){
+    this.router.navigate(['/view-all-armies']);
+  }
 }
 

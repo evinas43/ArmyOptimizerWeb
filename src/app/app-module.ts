@@ -47,6 +47,8 @@ import { Download } from './pages/download/download';
 import { DownloadSelection } from './components/download-selection/download-selection';
 import { ArmyDetailComponent } from './components/army-detail-component/army-detail-component';
 import { ArmyDetail } from './pages/army-detail/army-detail';
+import { ViewAllArmies } from './pages/view-all-armies/view-all-armies';
+import { ViewAllArmiesComponent } from './components/view-all-armies-component/view-all-armies-component';
 
 
 @NgModule({
@@ -78,7 +80,9 @@ import { ArmyDetail } from './pages/army-detail/army-detail';
     Download,
     DownloadSelection,
     ArmyDetail,
-    ArmyDetailComponent
+    ArmyDetailComponent,
+    ViewAllArmies,
+    ViewAllArmiesComponent
   ],
   imports: [
     BrowserModule,
