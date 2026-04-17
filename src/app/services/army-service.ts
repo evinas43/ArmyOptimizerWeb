@@ -5,6 +5,7 @@ import { ApiService } from './api';
   providedIn: 'root'
 })
 export class ArmyService {
+ 
 
   constructor(private api: ApiService) {}
 
@@ -14,5 +15,9 @@ export class ArmyService {
 
   async getTokens(): Promise<{ tokens: number }> {
     return await this.api.get<{ tokens: number }>('users/MyTokens');
+  }
+
+  async getArmyById(id:number): Promise<any> {
+    return await this.api.get<any>(`users/userArmys/${id}`);
   }
 }

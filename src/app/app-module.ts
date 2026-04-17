@@ -45,6 +45,8 @@ import { CancelPaymentComponent } from './components/cancel-payment-component/ca
 import { DesktopApp } from './components/landingpage/desktop-app/desktop-app';
 import { Download } from './pages/download/download';
 import { DownloadSelection } from './components/download-selection/download-selection';
+import { ArmyDetailComponent } from './components/army-detail-component/army-detail-component';
+import { ArmyDetail } from './pages/army-detail/army-detail';
 
 
 @NgModule({
@@ -74,7 +76,9 @@ import { DownloadSelection } from './components/download-selection/download-sele
     CancelPaymentComponent,
     DesktopApp,
     Download,
-    DownloadSelection
+    DownloadSelection,
+    ArmyDetail,
+    ArmyDetailComponent
   ],
   imports: [
     BrowserModule,

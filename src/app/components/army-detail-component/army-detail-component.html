@@ -1,0 +1,189 @@
+<div *ngIf="army" class="max-w-6xl mx-auto px-6 py-10 text-white">
+    <div>
+        <button (click)="goBack()"
+                class="flex items-center gap-2 px-4 py-2 rounded-lg border border-white/10 text-sm text-white hover:bg-white/5 transition">
+
+                <i class="pi pi-arrow-left"></i>
+                Go Back
+
+            </button>
+
+        <!-- 🔥 HEADER -->
+        <div class="max-w-6xl mx-auto px-6 py-10">
+
+            <h1 class="text-4xl font-bold mb-4">
+                {{ army.name || 'Unnamed Army' }}
+            </h1>
+
+            <div class="flex items-center gap-4">
+
+                <!-- TH ICON -->
+                <div class="w-14 h-14 bg-orange-500/20 rounded-xl flex items-center justify-center text-xl">
+                    🏰
+                </div>
+
+                <div>
+                    <p class="text-lg font-semibold">
+                        Town Hall {{ army.townHall }}
+                    </p>
+
+                    <p class="text-slate-400 max-w-xl">
+                        {{ army.description || 'No description available' }}
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- 📊 STATS -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+
+            <div class="bg-[#111c2d] p-4 rounded-xl text-center">
+                <p class="text-yellow-400 text-lg">👑</p>
+                <p class="text-2xl font-bold">{{ army.heroLoadouts?.length }}</p>
+                <p class="text-xs text-slate-400">HEROES</p>
+            </div>
+
+            <div class="bg-[#111c2d] p-4 rounded-xl text-center">
+                <p class="text-orange-400 text-lg">⚔</p>
+                <p class="text-2xl font-bold">{{ getTotalTroops() }}</p>
+                <p class="text-xs text-slate-400">TROOPS</p>
+            </div>
+
+            <div class="bg-[#111c2d] p-4 rounded-xl text-center">
+                <p class="text-purple-400 text-lg">✨</p>
+                <p class="text-2xl font-bold">{{ getTotalSpells() }}</p>
+                <p class="text-xs text-slate-400">SPELLS</p>
+            </div>
+
+            <div class="bg-[#111c2d] p-4 rounded-xl text-center">
+                <p class="text-red-400 text-lg">🏰</p>
+                <p class="text-2xl font-bold">{{ getTotalSiege() }}</p>
+                <p class="text-xs text-slate-400">SIEGE</p>
+            </div>
+
+        </div>
+
+        <!-- 🔥 GRID -->
+        <div class="grid md:grid-cols-2 gap-6">
+
+            <!-- 👑 HEROES -->
+            <div class="bg-[#111c2d] p-6 rounded-xl">
+
+                <h2 class="text-yellow-400 font-bold mb-4">👑 HEROES</h2>
+
+                <div *ngFor="let hero of army.heroLoadouts" class="bg-[#16283f] p-4 rounded-xl mb-3 flex gap-4">
+
+                    <img [src]="getHeroImage(hero.heroName)" class="w-14 h-14 rounded-lg" />
+
+                    <div class="flex-1">
+
+                        <!-- NAME + PET -->
+                        <div class="flex items-center gap-3">
+
+                            <p class="font-semibold">{{ hero.heroName }}</p>
+
+                            <div *ngIf="hero.petName" class="flex items-center gap-1 text-orange-400 text-sm">
+                                <img [src]="getPetImage(hero.petName)" class="w-4 h-4" />
+                                {{ hero.petName }}
+                            </div>
+
+                        </div>
+
+                        <!-- EQUIPMENT -->
+                        <div class="flex flex-wrap gap-2 mt-2">
+
+                            <span *ngFor="let eq of hero.equipment"
+                                class="bg-[#1f2937] px-2 py-1 rounded text-xs text-slate-300">
+                                {{ eq }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ⚔ TROOPS -->
+            <div class="bg-[#111c2d] p-6 rounded-xl">
+
+                <h2 class="text-orange-400 font-bold mb-4">⚔ TROOPS</h2>
+
+                <div class="flex flex-wrap gap-2">
+
+                    <div *ngFor="let troop of army.troops"
+                        class="flex items-center gap-2 bg-[#1f2937] px-3 py-2 rounded-lg">
+
+                        <img [src]="getTroopImage(troop.name)" class="w-6 h-6" />
+
+                        <span class="text-sm">
+                            {{ troop.quantity }}x {{ troop.name }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ✨ SPELLS -->
+            <div class="bg-[#111c2d] p-6 rounded-xl">
+
+                <h2 class="text-purple-400 font-bold mb-4">✨ SPELLS</h2>
+
+                <div class="flex flex-wrap gap-2">
+
+                    <div *ngFor="let spell of army.spells"
+                        class="flex items-center gap-2 bg-[#1f2937] px-3 py-2 rounded-lg">
+
+                        <img [src]="getSpellImage(spell.name)" class="w-6 h-6" />
+
+                        <span class="text-sm">
+                            {{ spell.quantity }}x {{ spell.name }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- 🏰 SIEGE -->
+            <div class="bg-[#111c2d] p-6 rounded-xl">
+
+                <h2 class="text-red-400 font-bold mb-4">🏰 SIEGE MACHINES</h2>
+
+                <div class="flex flex-wrap gap-2">
+
+                    <div *ngFor="let siege of army.siegeMachines"
+                        class="flex items-center gap-2 bg-[#1f2937] px-3 py-2 rounded-lg">
+
+                        <img [src]="getSiegeImage(siege.name)" class="w-6 h-6" />
+
+                        <span class="text-sm">
+                            {{ siege.quantity }}x {{ siege.name }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- 💡 AI NOTES -->
+        <div class="bg-[#111c2d] p-6 rounded-xl mt-8">
+
+            <h2 class="text-orange-400 font-bold mb-3">💡 Advice</h2>
+
+            <p class="text-slate-300">
+                {{ army.aiNotes || 'No advice available' }}
+            </p>
+
+        </div>
+    </div>
+</div>

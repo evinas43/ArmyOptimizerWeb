@@ -5,8 +5,8 @@
     </div>
 
     <!-- ejemplo estático -->
-    <div class="army-card" *ngFor="let army of armies">
-
+    <div class="army-card" *ngFor="let army of armies" (click)="openArmy(army.id)">
+    
       <div class="title">
         🏰 {{ army.name }} <span>TH{{ army.townHall }}</span>
       </div>

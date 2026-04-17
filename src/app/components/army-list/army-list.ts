@@ -1,5 +1,6 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { ArmyService } from '../../services/army-service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-army-list-component',
@@ -12,7 +13,7 @@ export class ArmyList implements OnInit {
 
   armies: any[] = [];
 
-  constructor(private armyService: ArmyService,private cdr: ChangeDetectorRef) { }
+  constructor(private armyService: ArmyService,private cdr: ChangeDetectorRef,private router:Router) { }
 
   async ngOnInit(){
     await this.loadArmies();
@@ -32,6 +33,10 @@ export class ArmyList implements OnInit {
   } catch (err) {
     console.error(err);
   }
+  }
+
+  async openArmy(id: string) {
+    this.router.navigate(['/army-details', id]);
   }
 }
 
