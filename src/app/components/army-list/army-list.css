@@ -1,12 +1,10 @@
 .army-list {
-  width: 70vw;
+  width: 100%;
+  max-width: 900px;
+  margin: 50px auto 170px auto;
   display: flex;
   flex-direction: column;
   gap: 15px;
-  margin-top: 50px;
-  margin-left: 240px;
-  margin-right: 240px;
-  margin-bottom: 170px;
 }
 
 

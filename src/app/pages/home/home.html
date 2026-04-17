@@ -1,13 +1,28 @@
+<div class="layout">
 
-<div class="container">
-    <app-welcome-message></app-welcome-message>
+    <!-- LEFT ADS -->
+    <aside class="ads left">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXX" data-ad-slot="XXXX"
+            data-ad-format="auto">anuncios</ins>
+    </aside>
 
-   <div class="create-army">
-    <app-create-army-optimization-card></app-create-army-optimization-card>
-   </div> 
+    <!-- MAIN CONTENT -->
+    <main class="content">
+        <div class="container">
+            <app-welcome-message></app-welcome-message>
 
-   <div class="army-list">
-    <app-army-list-component></app-army-list-component>
-   </div>
-    
+            <div class="create-army">
+                <app-create-army-optimization-card></app-create-army-optimization-card>
+            </div>
+
+            <app-army-list-component></app-army-list-component>
+        </div>
+    </main>
+
+    <!-- RIGHT ADS -->
+    <aside class="ads right">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXX" data-ad-slot="XXXX"
+            data-ad-format="auto">anuncios</ins>
+    </aside>
+
 </div>

@@ -1,1 +1,1 @@
-export const API_URI = 'http://ArmyOptimizer.somee.com/publish/api/';
+export const API_URI = 'https://ArmyOptimizer.somee.com/publish/api/';

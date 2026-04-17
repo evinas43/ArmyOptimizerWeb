@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 
 @Component({
@@ -7,9 +7,16 @@ import { Router } from '@angular/router';
   styleUrl: './download-selection.css',
   standalone: false,
 })
-export class DownloadSelection {
+export class DownloadSelection implements OnInit {
 
   constructor(private router: Router) { }
+
+  ngOnInit() {
+    setTimeout(() => {
+      window.scrollTo(0, 0);
+    }, 0);
+  }
+
 
   goBack() {
     this.router.navigate(['/landingPage']);

@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-desktop-app',
@@ -7,6 +8,7 @@ import { Component } from '@angular/core';
   standalone: false,
 })
 export class DesktopApp {
+  
   images = [
     { itemImageSrc: 'assets/DesktopAppImages/home.png', thumbnailImageSrc: 'assets/DesktopAppImages/home.png' },
     { itemImageSrc: 'assets/DesktopAppImages/ArmyDetail.png', thumbnailImageSrc: 'assets/DesktopAppImages/ArmyDetail.png' },
@@ -25,4 +27,10 @@ export class DesktopApp {
     { breakpoint: '768px', numVisible: 3 },
     { breakpoint: '560px', numVisible: 1 }
   ];
+
+  
+  
+  
+
+  
 }
