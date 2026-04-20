@@ -12,6 +12,8 @@ import { ChangeDetectorRef } from '@angular/core';
 })
 export class HomeHeader {
 
+  showBalance=false;
+
   constructor(
     private authService: AuthService,
     private router: Router,
@@ -39,6 +41,10 @@ export class HomeHeader {
   logout() {
     this.authService.logout();
     this.router.navigate(['/login'], { replaceUrl: true });
+  }
+
+  openBalance() {
+    this.showBalance = true;
   }
 
 }

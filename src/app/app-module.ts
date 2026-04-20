@@ -20,6 +20,7 @@ import { MessageService } from 'primeng/api';
 import { GalleriaModule } from 'primeng/galleria';
 import { MenuModule } from 'primeng/menu';
 import { ButtonModule } from 'primeng/button';
+import { DialogModule } from 'primeng/dialog';
 
 
 
@@ -54,6 +55,8 @@ import { ArmyDetailComponent } from './components/army-detail-component/army-det
 import { ArmyDetail } from './pages/army-detail/army-detail';
 import { ViewAllArmies } from './pages/view-all-armies/view-all-armies';
 import { ViewAllArmiesComponent } from './components/view-all-armies-component/view-all-armies-component';
+import { UserBalanceComponent } from "./components/user-balance-component/user-balance-component";
+import { UserPaymentHistory } from './components/user-payment-history/user-payment-history';
 
 
 @NgModule({
@@ -88,6 +91,8 @@ import { ViewAllArmiesComponent } from './components/view-all-armies-component/v
     ArmyDetailComponent,
     ViewAllArmies,
     ViewAllArmiesComponent,
+    UserBalanceComponent,
+    UserPaymentHistory
   ],
   imports: [
     BrowserModule,
@@ -98,8 +103,9 @@ import { ViewAllArmiesComponent } from './components/view-all-armies-component/v
     BrowserAnimationsModule,
     GalleriaModule,
     MenuModule,
-    ButtonModule
-  ],
+    ButtonModule,
+    DialogModule,
+],
   providers: [
     MessageService,
     provideAnimations(),

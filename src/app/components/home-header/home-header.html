@@ -8,7 +8,7 @@
   </div>
 
   <div class="right">
-    <div class="tokens">
+    <div class="tokens" (click)="openBalance()">
       <div class="badge">
         <i class="pi pi-wallet"></i>
         <span>{{ tokens }}</span>
@@ -20,4 +20,6 @@
     </div>
   </div>
 
-</div>
+</div> 
+ 
+<app-user-balance-component [(visible)]="showBalance"></app-user-balance-component>

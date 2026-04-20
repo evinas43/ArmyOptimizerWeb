@@ -1,0 +1,72 @@
+<div class="bg-slate-900/60 border border-slate-800 rounded-xl overflow-hidden">
+
+    <!-- HEADER -->
+    <div class="grid grid-cols-5 px-6 py-4 text-sm text-slate-400 border-b border-slate-800">
+        <span>Date</span>
+        <span>Description</span>
+        <span>Currency</span>
+        <span>Amount</span>
+        <span>Status</span>
+    </div>
+
+    <!-- ROWS -->
+    <div *ngFor="let tx of paginatedTransactions"
+        class="grid grid-cols-5 px-6 py-4 items-center border-b border-slate-800 last:border-0 hover:bg-slate-800/40 transition">
+
+
+        <!-- DATE -->
+        <div class="text-slate-400 text-sm">
+            {{ tx.date | date:'MMM d, y' }}
+        </div>
+
+        <!-- DESCRIPTION -->
+        <div class="flex items-center gap-2 text-white">
+            <i class="pi pi-bolt text-orange-400"></i>
+            <span>{{ tx.description }}</span>
+        </div>
+
+        <!-- CURRENCY -->
+        <div class="text-white font-semibold">
+            {{ tx.currency }}
+        </div>
+
+        <!-- AMOUNT -->
+        <div class="text-white font-semibold">
+            {{ tx.amount }}
+        </div>
+
+        <!-- STATUS -->
+        <div>
+            <span class="px-3 py-1 text-xs rounded-full font-medium" [ngClass]="{
+          'bg-green-500/20 text-green-400': tx.status === 'completed',
+          'bg-yellow-500/20 text-yellow-400': tx.status === 'refunded',
+          'bg-red-500/20 text-red-400': tx.status === 'failed'
+        }">
+                {{ tx.status }}
+            </span>
+        </div>
+
+    </div>
+    <div class="flex justify-between items-center mt-4 mb-4 px-2 text-sm text-slate-400">
+
+        <!-- LEFT -->
+        <span>
+            Page {{ currentPage }} of {{ totalPages }}
+        </span>
+
+        <!-- CONTROLS -->
+        <div class="flex gap-2">
+
+            <button (click)="prevPage()" [disabled]="currentPage === 1"
+                class="px-3 py-1 rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-30 transition">
+                Prev
+            </button>
+
+            <button (click)="nextPage()" [disabled]="currentPage === totalPages"
+                class="px-3 py-1 rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-30 transition">
+                Next
+            </button>
+
+        </div>
+    </div>
+</div>
