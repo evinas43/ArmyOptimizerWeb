@@ -18,12 +18,17 @@ import { ToastModule } from 'primeng/toast';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MessageService } from 'primeng/api';
 import { GalleriaModule } from 'primeng/galleria';
+import { MenuModule } from 'primeng/menu';
+import { ButtonModule } from 'primeng/button';
+
 
 
 //primeng theme toasts
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { providePrimeNG } from 'primeng/config';
 import Aura from '@primeng/themes/aura';
+
+//import components and pages
 import { CreateArmyOptimizationCard } from './components/create-army-optimization-card/create-army-optimization-card';
 import { ArmyList } from './components/army-list/army-list';
 import { Home } from './pages/home/home';
@@ -82,7 +87,7 @@ import { ViewAllArmiesComponent } from './components/view-all-armies-component/v
     ArmyDetail,
     ArmyDetailComponent,
     ViewAllArmies,
-    ViewAllArmiesComponent
+    ViewAllArmiesComponent,
   ],
   imports: [
     BrowserModule,
@@ -91,8 +96,10 @@ import { ViewAllArmiesComponent } from './components/view-all-armies-component/v
     HttpClientModule,
     ToastModule,
     BrowserAnimationsModule,
-    GalleriaModule
-],
+    GalleriaModule,
+    MenuModule,
+    ButtonModule
+  ],
   providers: [
     MessageService,
     provideAnimations(),
@@ -106,7 +113,7 @@ import { ViewAllArmiesComponent } from './components/view-all-armies-component/v
       useClass: AuthInterceptor,
       multi: true
     },
-    
+
 
   ],
   bootstrap: [App]

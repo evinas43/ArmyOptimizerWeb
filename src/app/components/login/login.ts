@@ -2,25 +2,29 @@ import { Component } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
 import { MessageService } from 'primeng/api';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-login-component',
   templateUrl: './login.html',
   styleUrls: ['./login.css'],
-  standalone:false,
+  standalone: false,
 })
 export class Logincomp {
 
-   username = '';
+  username = '';
   password = '';
 
   constructor(
     private authService: AuthService,
     private router: Router,
-    private messageService: MessageService
-  ) {}
+    private messageService: MessageService,
+    private route: ActivatedRoute
+  ) { }
 
   login() {
+    const returnUrl = this.route.snapshot.queryParams['returnUrl'];
+
     const data = {
       username: this.username,
       password: this.password
@@ -30,7 +34,11 @@ export class Logincomp {
 
       next: () => {
         setTimeout(() => {
-          this.router.navigate(['/landingPage']);
+          if (returnUrl) {
+            this.router.navigate([returnUrl]);
+          } else {
+            this.router.navigate(['/landingPage']);
+          }
         }, 1000);
       },
 

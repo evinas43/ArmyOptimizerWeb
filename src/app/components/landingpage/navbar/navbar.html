@@ -10,7 +10,7 @@
             <div class="flex items-center gap-3 cursor-pointer group">
                 <div
                     class="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center shadow-lg group-hover:scale-105 transition">
-                     <img src="assets//ArmyOptimizerLogo_black.svg" (click)="scrollToTop()" />
+                    <img src="assets//ArmyOptimizerLogo_black.svg" (click)="scrollToTop()" />
                 </div>
                 <span class="text-white font-bold text-xl tracking-tight">
                     ArmyOptimizer
@@ -26,13 +26,30 @@
                         class="absolute left-0 -bottom-1 w-0 h-[2px] bg-orange-500 transition-all group-hover:w-full"></span>
                 </button>
             </div>
-
             <!-- CTA -->
-            <div>
+            <div class="flex items-center">
+
+                <!-- Get Started -->
                 <button (click)="scrollTo('#pricing')"
-                    class="bg-orange-500 hover:bg-orange-600 text-black font-semibold px-5 py-2.5 rounded-xl transition shadow-lg hover:shadow-orange-500/20">
+                    class="ml-4 mr-2 bg-transparent border border-white/10 hover:border-orange-400/50 font-semibold px-5 py-2.5 rounded-xl transition shadow-lg">
                     Get Started
                 </button>
+
+                <!-- Launch App SOLO DESKTOP -->
+                <button (click)="launchApp()"
+                    class="hidden md:inline-flex bg-orange-500 hover:bg-orange-600 text-black font-semibold px-5 py-2.5 rounded-xl transition shadow-lg">
+                    <i class="pi pi-arrow-up-right"></i>
+                    <span class="ml-2">Launch App</span>
+                </button>
+
+                <div class="md:hidden ml-2">
+                    <button pButton type="button" icon="pi pi-bars" (click)="toggleMenu($event)">
+                    </button>
+                </div>
+
+                <!-- MENU -->
+                <p-menu #menu [popup]="true" [model]="menuItems" appendTo="body"></p-menu>
+
             </div>
 
         </div>

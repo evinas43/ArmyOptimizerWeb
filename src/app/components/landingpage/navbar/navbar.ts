@@ -1,4 +1,8 @@
-import { Component, HostListener } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { ViewChild } from '@angular/core';
+import { MenuItem } from 'primeng/api';
+import { Menu } from 'primeng/menu';
 
 @Component({
   selector: 'app-navbar',
@@ -6,10 +10,11 @@ import { Component, HostListener } from '@angular/core';
   styleUrl: './navbar.css',
   standalone: false
 })
-export class NavbarComponent {
+export class NavbarComponent implements OnInit {
 
-   isScrolled = false;
+  isScrolled = false;
 
+  @ViewChild('menu') menu!: Menu;
 
   navLinks = [
     { name: 'Features', href: '#features' },
@@ -17,6 +22,39 @@ export class NavbarComponent {
     { name: 'Pricing', href: '#pricing' },
     { name: 'Contact', href: '#contact' },
   ];
+
+  menuItems: MenuItem[] = [];
+
+  async ngOnInit() {
+    this.menuItems = [
+      {
+        label: 'Features',
+        command: () => this.scrollTo('#features')
+      },
+      {
+        label: 'How it Works',
+        command: () => this.scrollTo('#how')
+      },
+      {
+        label: 'Pricing',
+        command: () => this.scrollTo('#pricing')
+      },
+      {
+        label: 'Contact',
+        command: () => this.scrollTo('#contact')
+      },
+      {
+        separator: true
+      },
+      {
+        label: 'Launch App',
+        icon: 'pi pi-arrow-up-right',
+        command: () => this.launchApp()
+      }
+    ];
+  }
+
+  constructor(private router: Router) { }
 
   @HostListener('window:scroll', [])
   onScroll() {
@@ -30,5 +68,21 @@ export class NavbarComponent {
     }
   }
 
-  scrollToTop=() => window.scrollTo({ top: 0, behavior: 'smooth' });
+  toggleMenu(event: any) {
+    this.menu.toggle(event);
+  }
+
+  async launchApp() {
+    const isLoggedIn = !!localStorage.getItem('token');
+
+    if (isLoggedIn) {
+      this.router.navigate(['/home']);
+    } else {
+      this.router.navigate(['/login'], {
+        queryParams: { returnUrl: '/home' }
+      });
+    }
+  }
+
+  scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 }

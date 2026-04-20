@@ -3,3 +3,7 @@ body {
     color: white;
     font-family: 'Inter', sans-serif;
 }
+::ng-deep .p-menu {
+  background: #020617;
+  border: 1px solid #1e293b;
+}
