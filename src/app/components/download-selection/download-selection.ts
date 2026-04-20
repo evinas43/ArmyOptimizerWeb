@@ -1,5 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-download-selection',
@@ -9,7 +10,8 @@ import { Router } from '@angular/router';
 })
 export class DownloadSelection implements OnInit {
 
-  constructor(private router: Router) { }
+
+  constructor(private router: Router, private authService: AuthService) { }
 
   ngOnInit() {
     setTimeout(() => {
@@ -19,7 +21,13 @@ export class DownloadSelection implements OnInit {
 
 
   goBack() {
-    this.router.navigate(['/landingPage']);
+    if (this.authService.isLoggedIn()) {
+
+      this.router.navigate(['/home']);
+    }
+    else {
+      this.router.navigate(['/landingPage']);
+    }
   }
 
 
@@ -40,4 +48,9 @@ export class DownloadSelection implements OnInit {
     if (this.selectedPlatform === 'mac') return 'macOS 11+';
     return 'Ubuntu / Debian';
   }
+
+  async download() {
+    window.open('https://evinas43.github.io/ArmyOptimizerDownload/ArmyOptimizer.exe');
+  }
+
 }

@@ -6,4 +6,6 @@ import { Component } from '@angular/core';
   styleUrl: './download.css',
   standalone:false,
 })
-export class Download {}
+export class Download {
+
+}
