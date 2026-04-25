@@ -12,6 +12,7 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class Logincomp {
 
+  isLoading = false;
   username = '';
   password = '';
 
@@ -29,6 +30,7 @@ export class Logincomp {
       username: this.username,
       password: this.password
     };
+    this.isLoading = true;
 
     this.authService.login(data).subscribe({
 
@@ -49,6 +51,7 @@ export class Logincomp {
           summary: 'Error',
           detail: 'Invalid credentials'
         });
+        this.isLoading=false;
       }
     });
   }

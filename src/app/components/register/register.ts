@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { MessageService } from 'primeng/api';
 import { Router } from '@angular/router';
@@ -14,14 +14,18 @@ export class RegisterComp {
   password: string = '';
   confirmPassword: string = '';
 
+  isLoading = false;
+
   constructor(
     private authService: AuthService,
     private messageService: MessageService,
-    private router: Router
+    private router: Router,
+    private cdr:ChangeDetectorRef
   ) { }
 
   register() {
-
+    this.isLoading = true;
+    this.cdr.detectChanges();
     if (this.password !== this.confirmPassword) {
       this.messageService.add({
         severity: 'error',
@@ -36,17 +40,19 @@ export class RegisterComp {
       password: this.password
     };
 
+    
+
     this.authService.register(data).subscribe({
       next: () => {
 
-      
+
         this.messageService.add({
           severity: 'success',
           summary: 'Success',
           detail: 'User created 🔥'
         });
 
-       
+
         setTimeout(() => {
           this.router.navigate(['/login']);
         }, 1500);
@@ -54,7 +60,7 @@ export class RegisterComp {
 
       error: (err) => {
         console.error(err);
-
+        this.isLoading = false;
         this.messageService.add({
           severity: 'error',
           summary: 'Error',

@@ -50,7 +50,7 @@ export class DownloadSelection implements OnInit {
   }
 
   async download() {
-    window.open('https://evinas43.github.io/ArmyOptimizerDownload/ArmyOptimizer.exe');
+    window.open('https://elservidor.cat/~elcampalab/campalab/m0tutoria/curs2526/ericv2/');
   }
 
 }
