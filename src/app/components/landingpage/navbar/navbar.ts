@@ -21,6 +21,7 @@ export class NavbarComponent implements OnInit {
     { name: 'How it Works', href: '#how' },
     { name: 'Pricing', href: '#pricing' },
     { name: 'Contact', href: '#contact' },
+    { name: 'Download', href: '#download' }
   ];
 
   menuItems: MenuItem[] = [];
@@ -42,6 +43,10 @@ export class NavbarComponent implements OnInit {
       {
         label: 'Contact',
         command: () => this.scrollTo('#contact')
+      },
+      {
+        label: 'Download',
+        command: () => this.scrollTo('#download')
       },
       {
         separator: true
