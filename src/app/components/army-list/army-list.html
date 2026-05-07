@@ -4,7 +4,6 @@
       <span class="view-all" (click)="GoToList()">View All Armies</span>
     </div>
 
-    <!-- ejemplo estático -->
     <div class="army-card" *ngFor="let army of armies" (click)="openArmy(army.id)">
     
       <div class="title">
